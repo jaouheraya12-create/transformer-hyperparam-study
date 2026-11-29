@@ -41,7 +41,8 @@ Livrables attendus :
 1. Fichier Notebook Google Colab :
    - Emplacement principal : `02_warmup_scheduler_Fatima.ipynb`
    - Dans le dépôt : `transformer-hyperparam-study/notebooks/02_warmup_scheduler_Fatima.ipynb`
-   - Notebook de référence du dépôt mis à jour : `transformer-hyperparam-study/notebooks/02_warmup_scheduler.ipynb`
+   - L'ancien `notebooks/02_warmup_scheduler.ipynb` (structure initiale) a été supprimé :
+     seul `02_warmup_scheduler_Fatima.ipynb` fait foi.
 
 2. Fichier récapitulatif des modifications (ce fichier) :
    - Emplacement principal : `ajouts_etudiant2_fatima.txt`
