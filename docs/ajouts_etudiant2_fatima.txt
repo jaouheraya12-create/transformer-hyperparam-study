@@ -1,0 +1,162 @@
+================================================================================
+PROJET : ÉTUDE DE L’OPTIMISATION DE L’ENTRAÎNEMENT D’UN MODÈLE TRANSFORMER
+DOCUMENTATION DES MODIFICATIONS & GUIDE D'EXÉCUTION — ÉTUDIANT 2 : FATIMA
+BASÉ DIRECTEMENT SUR : 01_baseline_transformer_Vfinal.ipynb (Nada)
+DÉPÔT GITHUB : https://github.com/jaouheraya12-create/transformer-hyperparam-study.git
+================================================================================
+
+1. RAPPEL STRICT DE LA TÂCHE DE L'ÉTUDIANT 2 (FATIMA)
+--------------------------------------------------------------------------------
+Responsabilité : Étude des stratégies de variation du Learning Rate (Warmup & Schedulers).
+Règle : La tâche de l'étudiant est rigoureusement respectée sans aucune modification
+ni déviation par rapport aux spécifications du projet.
+
+Tâches assignées :
+1. Récupérer le modèle et la configuration de référence de l'étudiant 1 (Nada).
+2. Comprendre le fonctionnement du Warmup.
+3. Tester l'entraînement avec et sans Warmup.
+4. Comparer Linear Scheduler et Cosine Scheduler.
+5. Enregistrer les valeurs de Loss et d'Accuracy.
+6. Étudier les courbes de convergence.
+7. Comparer la stabilité des entraînements.
+
+Technologies utilisées :
+- Python
+- PyTorch
+- Hugging Face Transformers & Datasets
+- Scikit-learn
+- Pandas
+- Matplotlib & Seaborn
+- Google Colab (GPU T4)
+
+Livrables attendus :
+- Code des expériences Warmup.
+- Code des expériences Scheduler.
+- Graphiques de convergence et de stabilité.
+- Comparaison et interprétation des résultats.
+
+
+2. FICHIERS CRÉÉS ET EMPLACEMENTS
+--------------------------------------------------------------------------------
+1. Fichier Notebook Google Colab :
+   - Emplacement principal : `02_warmup_scheduler_Fatima.ipynb`
+   - Dans le dépôt : `transformer-hyperparam-study/notebooks/02_warmup_scheduler_Fatima.ipynb`
+   - Notebook de référence du dépôt mis à jour : `transformer-hyperparam-study/notebooks/02_warmup_scheduler.ipynb`
+
+2. Fichier récapitulatif des modifications (ce fichier) :
+   - Emplacement principal : `ajouts_etudiant2_fatima.txt`
+   - Dans docs : `transformer-hyperparam-study/docs/ajouts_etudiant2_fatima.txt`
+
+3. Dossier des résultats de Fatima (conforme à l'arborescence du dépôt) :
+   - Dans le dépôt : `transformer-hyperparam-study/results/fatima/`
+   - Figures : `transformer-hyperparam-study/results/fatima/figures/`
+   - Copie Google Drive (exigence du Notion) :
+     `MyDrive/hyperparam-study/fatima/results/fatima/`
+
+
+3. MODIFICATIONS EXACTES APPORTÉES EN SE BASANT SUR NADA (01_baseline_transformer_Vfinal.ipynb)
+--------------------------------------------------------------------------------
+
+A. CONSERVATION INTÉGRALE DU SOCLE COMMUN DE NADA (Étapes 1 à 5)
+   - Même jeu de données : IMDB Movie Reviews (classification binaire).
+   - Mêmes fonctions de nettoyage : `clean_text()` et `clean_df()` avec suppression du HTML,
+     espaces superflus et déduplication exacte.
+   - Même split déterministe stratifié : 4 000 train / 1 000 val / 1 000 test avec `seed=42`.
+   - Optimisation d'Étape 3 : Si les fichiers `data/train.csv`, `data/validation.csv` et
+     `data/test.csv` existent déjà (créés par Nada), le notebook les charge directement.
+     S'ils ne sont pas encore présents, il les régénère de façon 100% identique et déterministe.
+   - Même tokenisation : `distilbert-base-uncased` avec `max_length=128`.
+   - Même modèle : DistilBERT (67 M de paramètres).
+
+B. ENRICHISSEMENT DE LA FONCTION run() (Étape 6)
+   - Dans son notebook, Nada indiquait explicitement :
+     "Pour les collègues : la fonction run() accepte nom, optimizer, batch_size,
+     scheduler, warmup_ratio et seed. Changez un seul paramètre par rapport à la baseline..."
+   - Nous avons conservé exactement l'architecture de la fonction `run()` de Nada,
+     en y ajoutant deux mesures indispensables aux tâches de Fatima :
+     1. `step_lrs` : enregistre la valeur exacte du Learning Rate à chaque pas (pour tracer
+        les courbes réelles du scheduler).
+     2. `std_loss_init` : calcule l'écart-type de la perte sur les 50 premiers pas pour
+        mesurer quantitativement la stabilité initiale du modèle.
+   - La sélection du meilleur modèle s'effectue strictement sur le F1 de validation,
+     et le test n'est évalué qu'une unique fois à la fin, exactement comme Nada.
+   - Exécution de la Baseline : `results[NOM_BASELINE] = run(2e-5, nom="exp_01_baseline", warmup_ratio=0.0, scheduler="linear")`.
+
+C. AJOUT DU MODULE THÉORIQUE SUR LE WARMUP ET LES SCHEDULERS (Étape 6b — Tâche 2)
+   - Explication théorique détaillée :
+     * Pourquoi le Warmup est crucial pour DistilBERT : la tête de classification aléatoire
+       génère des gradients violents et erratiques durant les premiers pas. Sans warmup,
+       ces chocs risquent de détériorer les poids pré-entraînés (*catastrophic forgetting*)
+       avant qu'AdamW n'ait stabilisé ses estimations de moments.
+     * Formulation mathématique du Linear Scheduler avec Warmup et du Cosine Scheduler avec Warmup.
+   - Cellule de code traçant les courbes théoriques des 5 profils de Learning Rate sur 250 pas
+     (sauvegardée dans `results/fatima/figures/theorie_lr_profiles.png`).
+
+D. EXÉCUTION DES 4 EXPÉRIENCES DE FATIMA (Étape 7 — Tâches 3 & 4)
+   - Remplacement de la boucle de learning rates de Nada par la boucle des 4 expériences
+     officielles de Fatima :
+     * Expérience 5 : `exp_05_warmup_0.1_linear` (Warmup 10% = 25 pas, Linear)
+     * Expérience 6 : `exp_06_cosine_sans_warmup` (Sans warmup = 0%, Cosine)
+     * Expérience 7 : `exp_07_warmup_0.1_cosine` (Warmup 10% = 25 pas, Cosine)
+     * Expérience 8 : `exp_08_warmup_0.2_linear` (Warmup 20% = 50 pas, Linear)
+   - Chaque expérience est stockée de manière stable dans le dictionnaire `results`
+     indexé par nom d'expérience, sans collision avec la baseline.
+
+E. TABLEAUX COMPARATIFS ET SAUVEGARDE (Étape 8 — Tâche 5)
+   - Tableau Pandas complet regroupant : nom, warmup_ratio, scheduler, best_val_f1,
+     best_val_loss, std_loss_init, best_step, temps_train_s, accuracy, precision, recall, f1.
+   - Sauvegarde automatique dans :
+     * `results/fatima/comparaison_warmup_scheduler.csv`
+     * `results/fatima/all_runs.json` et `results/fatima/runs_fatima.json`
+     * Synchronisation avec `results/all_experiments.csv` et complétion des lignes 5 à 8
+       de `experiments/experiments_plan.csv`.
+
+F. COURBES DE CONVERGENCE ET ANALYSE DE STABILITÉ (Étape 8 — Tâches 6 & 7)
+   - Tracé de 5 figures comparatives de haute qualité :
+     * Figure 1 : Diagramme en barres du F1 de validation pour chaque configuration (`results/fatima/figures/f1_warmup_scheduler.png`).
+     * Figure 2 : Courbes de convergence complètes : Training Loss lissée pas à pas et Validation Loss (`results/fatima/figures/convergence_loss.png`).
+     * Figure 3 : Profils réels du Learning Rate observés à chaque pas (`results/fatima/figures/learning_rate_reel.png`).
+     * Figure 4 : Analyse de stabilité : zoom sur les 50 premiers pas + diagramme en barres de l'écart-type initial $\sigma_{init}$ (`results/fatima/figures/stabilite_initiale.png`).
+     * Figure 5 : Matrices de confusion de chaque modèle sur le test (`results/fatima/figures/confusion_matrices_fatima.png`).
+
+G. SYNTHÈSE SCIENTIFIQUE & RECOMMANDATIONS ÉQUIPE (Étape 8)
+   - Rédaction automatique du fichier `results/fatima/conclusion_fatima.txt` à partir des
+     valeurs réellement mesurées, avec une recommandation prudente pour l'Étudiant 4
+     (Oussama) : la configuration candidate est désignée par le meilleur F1 de validation,
+     sans affirmation de supériorité vérifiée sur plusieurs graines.
+
+
+4. SYNTHÈSE DES RÉSULTATS COMPARATIFS
+--------------------------------------------------------------------------------
+
+Les valeurs chiffrées ne sont pas figées dans ce document : elles sont produites par
+l'exécution du notebook puis écrites automatiquement dans :
+- `results/fatima/comparaison_warmup_scheduler.csv` (tableau des 5 configurations),
+- `results/fatima/runs_fatima.json` (métriques, courbes, matrices de confusion),
+- `results/fatima/conclusion_fatima.txt` (interprétation calculée à partir des valeurs mesurées),
+- `experiments/experiments_plan.csv` (lignes 5 à 8 complétées),
+- `results/all_experiments.csv` (journal commun de l'équipe).
+
+Interprétation (identique à celle du notebook, à confirmer avec les chiffres générés) :
+1. **Warmup** : on compare 0 %, 10 % et 20 % sur le F1 de validation et sur le F1 de test.
+   La synthèse calcule les écarts et vérifie si leurs signes sont cohérents entre les deux
+   jeux de données. Avec une seule graine (42), aucun effet systématique n'est affirmé.
+2. **Stabilité** : `std_loss_init` (écart-type des 50 premiers pas) et le bruit résiduel sont
+   des indicateurs exploratoires ; `std_loss_init` mélange bruit et pente de descente de la loss.
+3. **Scheduler** : Linear et Cosine sont comparés à warmup fixe. La synthèse désigne la
+   configuration avec le meilleur F1 de validation, sans conclure à une supériorité générale.
+4. **Limites** : 5 000 exemples, 2 époques, une seule graine, sélection du meilleur
+   checkpoint parmi cinq évaluations de validation, et test consulté après chaque run.
+
+
+5. INSTRUCTIONS GOOGLE COLAB
+--------------------------------------------------------------------------------
+1. Ouvrez Google Colab : https://colab.research.google.com/
+2. Cliquez sur `Fichier` → `Importer le notebook` (Upload) et choisissez :
+   `02_warmup_scheduler_Fatima.ipynb`
+3. Vérifiez le GPU : `Exécution` → `Modifier le type d'exécution` → Choisir `T4 GPU` → `Enregistrer`.
+4. Cliquez sur `Exécution` → `Tout exécuter`.
+5. L'exécution complète prend ~2 min 30 s et génère tous les graphiques et fichiers dans `results/fatima/` (figures dans `results/fatima/figures/`).
+6. La dernière cellule copie `results/fatima/`, le plan d'expériences et le journal commun sur Google Drive dans `MyDrive/hyperparam-study/fatima/` ; si le montage échoue, une archive `resultats_fatima_a_telecharger.zip` est créée à télécharger depuis Colab.
+7. Vérifier que `experiments/experiments_plan.csv` (lignes 5 à 8) et `results/all_experiments.csv` sont bien remplis, puis proposer une Pull Request.
+================================================================================

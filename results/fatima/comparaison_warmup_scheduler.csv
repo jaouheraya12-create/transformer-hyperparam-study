@@ -1,0 +1,6 @@
+nom,warmup_ratio,scheduler,best_val_f1,best_val_loss,std_loss_init,best_step,temps_train_s,gpu_mem_mb,accuracy,precision,recall,f1
+exp_01_baseline,0.0,linear,0.847,0.3705,0.1074,200,25.9,1714,0.856,0.8538,0.8606,0.8571
+exp_05_warmup_0.1_linear,0.1,linear,0.8529,0.3638,0.0535,200,24.0,1717,0.856,0.8552,0.8586,0.8569
+exp_06_cosine_sans_warmup,0.0,cosine,0.8527,0.3718,0.109,200,24.5,1720,0.857,0.8499,0.8685,0.8591
+exp_07_warmup_0.1_cosine,0.1,cosine,0.8519,0.3669,0.0553,200,25.1,1716,0.857,0.8445,0.8765,0.8602
+exp_08_warmup_0.2_linear,0.2,linear,0.8521,0.3635,0.0196,200,25.9,1721,0.857,0.8513,0.8665,0.8588
