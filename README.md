@@ -71,7 +71,7 @@ La configuration de référence est définie **une seule fois** dans [`src/confi
 | Membre | Rôle | Expériences | Notebook |
 |---|---|---|---|
 | **Nada** | Dataset, nettoyage, baseline, learning rate | 4 (1 → 4) | [`01_baseline_lr.ipynb`](notebooks/01_baseline_lr.ipynb) |
-| **Fatima** | Warmup et scheduler | 4 (5 → 8) | [`02_warmup_scheduler.ipynb`](notebooks/02_warmup_scheduler.ipynb) |
+| **Fatima** | Warmup et scheduler | 4 (5 → 8) | [`02_warmup_scheduler_Fatima.ipynb`](notebooks/02_warmup_scheduler_Fatima.ipynb) |
 | **Aya** | Batch size, optimizer, temps et mémoire GPU | 4 (9 → 12) | [`03_batchsize_optimizer.ipynb`](notebooks/03_batchsize_optimizer.ipynb) |
 | **Oussama** | Protocole d'évaluation, interactions, ablation, analyse d'erreurs, centralisation | 3 (13 → 15) | [`04_evaluation_analysis.ipynb`](notebooks/04_evaluation_analysis.ipynb) |
 
@@ -96,7 +96,7 @@ transformer-hyperparam-study/
 │   └── utils.py        # set_seed, gpu_memory_mb, log_experiment
 ├── notebooks/
 │   ├── 01_baseline_lr.ipynb
-│   ├── 02_warmup_scheduler.ipynb
+│   ├── 02_warmup_scheduler_Fatima.ipynb
 │   ├── 03_batchsize_optimizer.ipynb
 │   └── 04_evaluation_analysis.ipynb
 ├── experiments/

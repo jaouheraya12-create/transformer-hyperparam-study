@@ -1,0 +1,5 @@
+id,owner,name,learning_rate,warmup_ratio,scheduler,batch_size,optimizer,train_time_s,gpu_mem_alloc_mb,gpu_mem_reserved_mb,train_loss,val_loss,accuracy,precision,recall,f1,num_params_m,observations
+5,Fatima,warmup_0.1_linear,2e-05,0.1,linear,32,adamw,24.0,1717,,0.3298,0.3638,0.856,0.8552,0.8586,0.8569,,Warmup 10% + Linear | F1 validation (meilleur pas) = 0.8529 | std loss init = 0.0535
+6,Fatima,cosine_sans_warmup,2e-05,0.0,cosine,32,adamw,24.5,1720,,0.3126,0.3718,0.857,0.8499,0.8685,0.8591,,Cosine sans warmup | F1 validation (meilleur pas) = 0.8527 | std loss init = 0.1090
+7,Fatima,warmup_0.1_cosine,2e-05,0.1,cosine,32,adamw,25.1,1716,,0.3236,0.3669,0.857,0.8445,0.8765,0.8602,,Warmup 10% + Cosine | F1 validation (meilleur pas) = 0.8519 | std loss init = 0.0553
+8,Fatima,warmup_0.2_linear,2e-05,0.2,linear,32,adamw,25.9,1721,,0.3257,0.3635,0.857,0.8513,0.8665,0.8588,,Warmup 20% + Linear | F1 validation (meilleur pas) = 0.8521 | std loss init = 0.0196
