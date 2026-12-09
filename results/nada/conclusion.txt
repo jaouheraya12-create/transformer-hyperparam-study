@@ -1,0 +1,6 @@
+Baseline (lr=2e-05) : best_val_f1=0.8470.
+exp_02_lr_1e-5 : best_val_f1=0.8426 (-0.0044 vs baseline), val_loss=0.3863, temps=29.9 s.
+exp_03_lr_5e-5 : best_val_f1=0.8587 (+0.0117 vs baseline), val_loss=0.4168, temps=27.9 s.
+exp_04_lr_1e-4 : best_val_f1=0.8513 (+0.0043 vs baseline), val_loss=0.3943, temps=28.5 s.
+Meilleur lr selon la validation : 5e-05. Test de cette config : accuracy=0.8500, F1=0.8590.
+Limites : 4000 exemples, 2 époques, une seule seed, validation et test de 1000 exemples (marge d'erreur ≈ ±2 points : des écarts plus petits ne sont pas concluants), 88.3 % des avis tronqués à 128 tokens.

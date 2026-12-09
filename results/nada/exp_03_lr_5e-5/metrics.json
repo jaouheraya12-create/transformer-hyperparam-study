@@ -1,0 +1,29 @@
+{
+  "nom": "exp_03_lr_5e-5",
+  "learning_rate": 5e-05,
+  "optimizer": "adamw",
+  "batch_size": 32,
+  "scheduler": "linear",
+  "warmup_ratio": 0.0,
+  "seed": 42,
+  "accuracy": 0.85,
+  "precision": 0.8131672597864769,
+  "recall": 0.9103585657370518,
+  "f1": 0.8590225563909775,
+  "best_val_f1": 0.8587,
+  "best_val_loss": 0.4168,
+  "last_val_f1": 0.837160751565762,
+  "best_step": 150,
+  "temps_train_s": 27.9,
+  "gpu_mem_mb": 2752,
+  "cm": [
+    [
+      393,
+      105
+    ],
+    [
+      45,
+      457
+    ]
+  ]
+}

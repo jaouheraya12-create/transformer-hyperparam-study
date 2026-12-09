@@ -6,7 +6,8 @@ Pipeline :
 2. conversion en DataFrame Pandas ;
 3. nettoyage : balises HTML, espaces multiples, caractères de contrôle,
    valeurs manquantes, doublons ;
-4. découpe déterministe Train (4 000) / Validation (1 000) / Test (1 000) ;
+4. découpe déterministe et STRATIFIÉE Train (4 000) / Validation (1 000) / Test (1 000),
+   identique au notebook 01 de Nada ;
 5. tokenisation (``max_length=128``) et conversion en tenseurs PyTorch.
 
 Toutes les tailles et la seed proviennent de :class:`src.config.Config`.
@@ -14,11 +15,13 @@ Toutes les tailles et la seed proviennent de :class:`src.config.Config`.
 
 from __future__ import annotations
 
+import html
 import re
 from typing import Optional, Tuple
 
 import pandas as pd
 from datasets import Dataset, DatasetDict, load_dataset
+from sklearn.model_selection import train_test_split
 from transformers import AutoTokenizer, PreTrainedTokenizerBase
 
 from .config import Config
@@ -41,19 +44,16 @@ ECHAPPEMENTS_HTML = {
 
 
 def clean_text(texte: str) -> str:
-    """Nettoie un commentaire IMDB.
+    """Nettoie un commentaire IMDB (IDENTIQUE au notebook 01 de Nada).
 
-    - supprime les balises HTML ;
-    - décode les entités HTML les plus courantes ;
-    - supprime les caractères de contrôle ;
-    - normalise les espaces (y compris retours à la ligne et tabulations).
+    1. décode les entités HTML (``&amp;`` -> ``&``) ;
+    2. supprime les balises HTML (``<br />``) ;
+    3. normalise les espaces.
     """
     if not isinstance(texte, str):
         return ""
+    texte = html.unescape(texte)
     texte = BALISE_HTML.sub(" ", texte)
-    for entite, remplacement in ECHAPPEMENTS_HTML.items():
-        texte = texte.replace(entite, remplacement)
-    texte = CARACTERES_CONTROLE.sub(" ", texte)
     return ESPACES_MULTIPLES.sub(" ", texte).strip()
 
 
@@ -97,28 +97,23 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     df["label"] = df["label"].astype(int)
 
     df = df[df["text"].str.len() > 0]
-    df = df.drop_duplicates(subset=["text", "label"]).reset_index(drop=True)
+    # Doublons supprimés à l'intérieur de chaque split d'origine, comme dans le
+    # notebook 01 (le croisement train/test est géré dans split_dataframe).
+    df = df.drop_duplicates(subset=["text", "origine"]).reset_index(drop=True)
     return df
 
 
-def _echantillonner(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
-    """Prend ``n`` lignes au hasard (seed fixe), sans dépasser la taille dispo."""
-    n = min(n, len(df))
-    return df.sample(n=n, random_state=seed).reset_index(drop=True)
-
-
 def split_dataframe(df: pd.DataFrame, config: Config) -> DatasetDict:
-    """Construit les splits Train / Validation / Test de façon déterministe.
+    """Construit les splits Train / Validation / Test (IDENTIQUE au notebook 01).
 
-    - Train et Validation proviennent du split officiel ``train`` ;
-    - Test provient du split officiel ``test`` (jamais vu à l'entraînement) ;
-    - les textes du test déjà présents dans le pool d'entraînement sont retirés
-      pour limiter les fuites de données (doublons inter-splits).
+    - Train et Validation : sous-échantillon **stratifié** de ``train_size +
+      val_size`` lignes du split officiel ``train``, puis découpe stratifiée ;
+    - Test : ``test_size`` lignes **stratifiées** du split officiel ``test``,
+      après retrait de tout texte déjà vu en train/val (anti-fuite) ;
+    - ``random_state = config.seed`` partout -> découpe déterministe.
     """
     pool_train = df[df["origine"] == "train"].reset_index(drop=True)
     pool_test = df[df["origine"] == "test"].reset_index(drop=True)
-
-    pool_train = pool_train.sample(frac=1.0, random_state=config.seed).reset_index(drop=True)
 
     besoin = config.train_size + config.val_size
     if len(pool_train) < besoin:
@@ -127,13 +122,29 @@ def split_dataframe(df: pd.DataFrame, config: Config) -> DatasetDict:
             f"pour {besoin} demandées."
         )
 
-    train_df = pool_train.iloc[: config.train_size].reset_index(drop=True)
-    val_df = pool_train.iloc[config.train_size : besoin].reset_index(drop=True)
+    sub, _ = train_test_split(
+        pool_train, train_size=besoin, stratify=pool_train["label"],
+        random_state=config.seed,
+    )
+    train_df, val_df = train_test_split(
+        sub, train_size=config.train_size, stratify=sub["label"],
+        random_state=config.seed,
+    )
+    train_df = train_df.reset_index(drop=True)
+    val_df = val_df.reset_index(drop=True)
 
     # Anti-fuite : on retire du test les textes déjà vus dans train/val.
     textes_connus = set(train_df["text"]) | set(val_df["text"])
-    pool_test = pool_test[~pool_test["text"].isin(textes_connus)].reset_index(drop=True)
-    test_df = _echantillonner(pool_test, config.test_size, config.seed)
+    pool_test = pool_test[~pool_test["text"].isin(textes_connus)]
+    test_df, _ = train_test_split(
+        pool_test, train_size=config.test_size, stratify=pool_test["label"],
+        random_state=config.seed,
+    )
+    test_df = test_df.reset_index(drop=True)
+
+    assert not (set(train_df["text"]) & set(test_df["text"])), "Fuite train/test !"
+    assert not (set(train_df["text"]) & set(val_df["text"])), "Fuite train/val !"
+    assert not (set(val_df["text"]) & set(test_df["text"])), "Fuite val/test !"
 
     return DatasetDict(
         {
