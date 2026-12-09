@@ -231,8 +231,7 @@ rapport final et résumées dans la colonne `observations` du plan d'expérience
 
 ## 9. Reproductibilité
 
-- Seed fixée à **42** (`set_seed` : `random`, `numpy`, `torch`, `cuda`).
-- Splits déterministes : mélange avec la seed puis découpe 4 000 / 1 000 / 1 000.
+- Splits déterministes et stratifiés (seed 42), 4 000 / 1 000 / 1 000, identiques à ceux du notebook de Nada (vérifiable avec python -m src.verifier_splits).
 - Chaque run écrit sa configuration complète (`run_config.json`).
 - Version matérielle : Google Colab, GPU T4 (16 Go). Le temps et la mémoire GPU
   ne sont donc comparables qu'entre runs exécutés sur le même type de machine.
