@@ -93,7 +93,8 @@ transformer-hyperparam-study/
 │   ├── data.py         # chargement IMDB, nettoyage Pandas, tokenisation, splits
 │   ├── train.py        # boucle d'entraînement générique + CLI
 │   ├── metrics.py      # accuracy / precision / recall / F1
-│   └── utils.py        # set_seed, gpu_memory_mb, log_experiment
+│   └── utils.py
+|    └── verifier_splits.py     # set_seed, gpu_memory_mb, log_experiment
 ├── notebooks/
 │   ├── 01_baseline_transformer_Vfinal.ipynb
 │   ├── 02_warmup_scheduler_Fatima.ipynb
