@@ -95,7 +95,7 @@ transformer-hyperparam-study/
 │   ├── metrics.py      # accuracy / precision / recall / F1
 │   └── utils.py        # set_seed, gpu_memory_mb, log_experiment
 ├── notebooks/
-│   ├── 01_baseline_lr.ipynb
+│   ├── 01_baseline_transformer_Vfinal.ipynb
 │   ├── 02_warmup_scheduler_Fatima.ipynb
 │   ├── 03_batchsize_optimizer.ipynb
 │   └── 04_evaluation_analysis.ipynb
