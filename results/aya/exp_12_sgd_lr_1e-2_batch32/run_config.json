@@ -1,0 +1,22 @@
+{
+  "experiment_id": 12,
+  "owner": "Aya",
+  "name": "sgd_lr_1e-2_batch32",
+  "model_name": "distilbert-base-uncased",
+  "dataset_name": "imdb",
+  "max_length": 128,
+  "train_size": 4000,
+  "val_size": 1000,
+  "test_size": 1000,
+  "learning_rate": 0.01,
+  "weight_decay": 0.01,
+  "optimizer_type": "sgd",
+  "scheduler_type": "linear",
+  "warmup_ratio": 0.0,
+  "batch_size": 32,
+  "num_epochs": 2,
+  "seed": 42,
+  "output_dir": "outputs",
+  "save_model_dir": "",
+  "max_train_minutes": 10.0
+}
