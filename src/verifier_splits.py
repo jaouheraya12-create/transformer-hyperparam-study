@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .config import BASELINE
+from .config import BASELINE, Config
 from .data import clean_dataframe, load_raw_dataframe, split_dataframe
 
 
@@ -32,7 +32,13 @@ def main() -> None:
         raise SystemExit(f"Splits de r?f?rence manquants: {missing}")
 
     cfg = BASELINE
-    brut = load_raw_dataframe(cfg)
+    # Compatibilité huggingface_hub récent : "imdb" seul n'est plus accepté.
+    cfg_donnees = (
+        Config.from_dict({**cfg.to_dict(), "dataset_name": "stanfordnlp/imdb"})
+        if cfg.dataset_name == "imdb"
+        else cfg
+    )
+    brut = load_raw_dataframe(cfg_donnees)
     propre = clean_dataframe(brut)
     ds = split_dataframe(propre, cfg)
 
