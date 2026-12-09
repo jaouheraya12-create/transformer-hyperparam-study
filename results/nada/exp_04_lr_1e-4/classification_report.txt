@@ -1,0 +1,4 @@
+           precision    recall  f1-score   support
+   négatif    0.8739    0.8353    0.8542       498
+   positif    0.8435    0.8805    0.8616       502
+  accuracy                        0.8580      1000

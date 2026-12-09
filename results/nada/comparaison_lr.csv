@@ -1,0 +1,5 @@
+nom,learning_rate,optimizer,batch_size,scheduler,warmup_ratio,best_val_f1,best_val_loss,best_step,temps_train_s,gpu_mem_mb,accuracy,precision,recall,f1
+exp_02_lr_1e-5,1e-05,adamw,32,linear,0.0,0.8426,0.3863,150,29.9,2750,0.85,0.8621,0.8347,0.8482
+exp_01_baseline,2e-05,adamw,32,linear,0.0,0.847,0.3705,200,30.2,2749,0.856,0.8538,0.8606,0.8571
+exp_03_lr_5e-5,5e-05,adamw,32,linear,0.0,0.8587,0.4168,150,27.9,2752,0.85,0.8132,0.9104,0.859
+exp_04_lr_1e-4,0.0001,adamw,32,linear,0.0,0.8513,0.3943,200,28.5,2754,0.858,0.8435,0.8805,0.8616

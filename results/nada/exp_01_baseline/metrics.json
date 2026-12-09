@@ -1,0 +1,29 @@
+{
+  "nom": "exp_01_baseline",
+  "learning_rate": 2e-05,
+  "optimizer": "adamw",
+  "batch_size": 32,
+  "scheduler": "linear",
+  "warmup_ratio": 0.0,
+  "seed": 42,
+  "accuracy": 0.856,
+  "precision": 0.8537549407114624,
+  "recall": 0.8605577689243028,
+  "f1": 0.8571428571428571,
+  "best_val_f1": 0.847,
+  "best_val_loss": 0.3705,
+  "last_val_f1": 0.8340248962655602,
+  "best_step": 200,
+  "temps_train_s": 30.2,
+  "gpu_mem_mb": 2749,
+  "cm": [
+    [
+      424,
+      74
+    ],
+    [
+      70,
+      432
+    ]
+  ]
+}

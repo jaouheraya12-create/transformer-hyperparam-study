@@ -1,0 +1,5 @@
+nom,lr,pas_F1val>=0.84,F1val_pas50,pic_val_loss(max hausse),std_val_loss,F1val_meilleur-dernier,bruit_train_loss(fen=5)
+exp_02_lr_1e-5,1e-05,150,0.6935,0.0062,0.087,0.0209,0.0612
+exp_01_baseline,2e-05,150,0.8192,0.0072,0.024,0.013,0.0765
+exp_03_lr_5e-5,5e-05,150,0.8237,0.0462,0.0242,0.0215,0.0826
+exp_04_lr_1e-4,0.0001,50,0.8475,0.1412,0.049,0.0089,0.098

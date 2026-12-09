@@ -1,0 +1,21 @@
+{
+  "experiment_id": 1,
+  "owner": "Nada",
+  "name": "baseline",
+  "model_name": "distilbert-base-uncased",
+  "dataset_name": "stanfordnlp/imdb",
+  "max_length": 128,
+  "train_size": 4000,
+  "val_size": 1000,
+  "test_size": 1000,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "optimizer_type": "adamw",
+  "scheduler_type": "linear",
+  "warmup_ratio": 0.0,
+  "batch_size": 32,
+  "num_epochs": 2,
+  "seed": 42,
+  "fp16_amp": true,
+  "grad_clip": 1.0
+}

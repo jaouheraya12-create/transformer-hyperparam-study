@@ -1,0 +1,3 @@
+Étude du learning rate (DistilBERT, IMDB 4000/1000/1000, 2 époques, seed 42, 1 run par valeur).
+F1 validation : 1e-05 -> 0.8426, 2e-05 -> 0.8470, 5e-05 -> 0.8587, 0.0001 -> 0.8513.
+Les écarts de validation entre lr (≤ 1,2 point) sont inférieurs à la marge d'erreur (≈ ±2 points), et les IC95 bootstrap du F1 de test se chevauchent : AUCUN lr n'est démontré meilleur que 2e-5. Seul constat robuste : lr = 1e-5 démarre plus lentement, lr = 1e-4 présente des pics de val_loss. Baseline TF-IDF+LR : F1 test = 0.8823 (CPU, 31.4 s) contre 0.8571 pour DistilBERT. Limites : 1 seed, 4000 exemples, 88.3 % des avis tronqués à 128 tokens.
