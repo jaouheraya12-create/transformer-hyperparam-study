@@ -1,0 +1,102 @@
+{
+  "id": 9,
+  "owner": "Aya",
+  "name": "batch_16",
+  "batch_size": 16,
+  "optimizer": "adamw",
+  "learning_rate": 2e-05,
+  "scheduler": "linear",
+  "nb_params_modifies": 1,
+  "splits_source": "src.data_v2_stratified",
+  "time_scope": "train_only_time_s=train_pur | train_time_s=train_plus_val",
+  "hyperparameters": {
+    "model_name": "distilbert-base-uncased",
+    "dataset_name": "imdb",
+    "max_length": 128,
+    "train_size": 4000,
+    "val_size": 1000,
+    "test_size": 1000,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "scheduler_type": "linear",
+    "warmup_ratio": 0.0,
+    "batch_size": 16,
+    "optimizer_type": "adamw",
+    "num_epochs": 2,
+    "seed": 42
+  },
+  "train_only_time_s": 43.0,
+  "train_time_s": 59.3,
+  "gpu_mem_alloc_mb": 1325.4,
+  "gpu_mem_reserved_mb": 1480.0,
+  "train_loss": 0.2605,
+  "val_loss": 0.3781,
+  "test_loss": 0.348,
+  "accuracy": 0.863,
+  "precision": 0.853,
+  "recall": 0.8785,
+  "f1": 0.8656,
+  "best_epoch": 1.5,
+  "last_epoch": 2,
+  "best_val_f1": 0.8566,
+  "last_val_f1": 0.8408,
+  "val_loss_std": 0.0136,
+  "val_f1_drops": 1,
+  "num_params_m": 66.96,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4495,
+      "val_loss": 0.3542,
+      "val_f1": 0.8439,
+      "val_accuracy": 0.845,
+      "train_only_time_s": 25.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2605,
+      "val_loss": 0.3781,
+      "val_f1": 0.8408,
+      "val_accuracy": 0.844,
+      "train_only_time_s": 17.3
+    }
+  ],
+  "val_curve": [
+    {
+      "step": 125,
+      "epoch": 0.5,
+      "val_loss": 0.3915,
+      "val_f1": 0.8245
+    },
+    {
+      "step": 250,
+      "epoch": 1.0,
+      "val_loss": 0.3542,
+      "val_f1": 0.8439
+    },
+    {
+      "step": 375,
+      "epoch": 1.5,
+      "val_loss": 0.3805,
+      "val_f1": 0.8566
+    },
+    {
+      "step": 500,
+      "epoch": 2.0,
+      "val_loss": 0.3781,
+      "val_f1": 0.8408
+    }
+  ],
+  "confusion_matrix": [
+    [
+      422,
+      76
+    ],
+    [
+      61,
+      441
+    ]
+  ]
+}

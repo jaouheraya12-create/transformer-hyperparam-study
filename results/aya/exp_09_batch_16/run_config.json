@@ -1,0 +1,22 @@
+{
+  "experiment_id": 9,
+  "owner": "Aya",
+  "name": "batch_16",
+  "model_name": "distilbert-base-uncased",
+  "dataset_name": "imdb",
+  "max_length": 128,
+  "train_size": 4000,
+  "val_size": 1000,
+  "test_size": 1000,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "optimizer_type": "adamw",
+  "scheduler_type": "linear",
+  "warmup_ratio": 0.0,
+  "batch_size": 16,
+  "num_epochs": 2,
+  "seed": 42,
+  "output_dir": "outputs",
+  "save_model_dir": "",
+  "max_train_minutes": 10.0
+}
