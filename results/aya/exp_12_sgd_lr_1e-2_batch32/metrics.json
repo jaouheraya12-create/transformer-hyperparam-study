@@ -7,7 +7,7 @@
   "learning_rate": 0.01,
   "scheduler": "linear",
   "nb_params_modifies": 2,
-  "splits_source": "src.data_v2_stratified",
+  "splits_source": "src.data (splits stratifiés, seed 42)",
   "time_scope": "train_only_time_s=train_pur | train_time_s=train_plus_val",
   "hyperparameters": {
     "model_name": "distilbert-base-uncased",
