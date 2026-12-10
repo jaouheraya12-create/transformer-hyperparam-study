@@ -1,4 +1,4 @@
-﻿id,owner,name,learning_rate,warmup_ratio,scheduler,batch_size,optimizer,train_time_s,gpu_mem_alloc_mb,gpu_mem_reserved_mb,train_loss,val_loss,accuracy,precision,recall,f1,num_params_m,observations
+id,owner,name,learning_rate,warmup_ratio,scheduler,batch_size,optimizer,train_time_s,gpu_mem_alloc_mb,gpu_mem_reserved_mb,train_loss,val_loss,accuracy,precision,recall,f1,num_params_m,observations
 1,Nada,baseline,2e-05,0.0,linear,32,adamw,30.2,2749.0,,0.3037,0.3705,0.856,0.8538,0.8606,0.8571,67.0,"F1 validation (meilleur pas 200) = 0.8470 | test F1 = 0.8571 (seed 42, 1 run) | mémoire 2749 Mo mesurée différemment ; valeur comparable : ~1714 Mo (ref Fatima, même config)"
 2,Nada,lr_1e-5,1e-05,0.0,linear,32,adamw,29.9,2750.0,,0.357,0.3863,0.85,0.8621,0.8347,0.8482,67.0,"F1 validation (meilleur pas 150) = 0.8426 | test F1 = 0.8482 (seed 42, 1 run)"
 3,Nada,lr_5e-5,5e-05,0.0,linear,32,adamw,27.9,2752.0,,0.2276,0.4168,0.85,0.8132,0.9104,0.859,67.0,"F1 validation (meilleur pas 150) = 0.8587 | test F1 = 0.8590 (seed 42, 1 run)"
@@ -7,7 +7,7 @@
 6,Fatima,cosine_sans_warmup,2e-05,0.0,cosine,32,adamw,24.5,1720,,0.3126,0.3718,0.857,0.8499,0.8685,0.8591,,Cosine sans warmup | F1 validation (meilleur pas) = 0.8527 | std loss init = 0.1090
 7,Fatima,warmup_0.1_cosine,2e-05,0.1,cosine,32,adamw,25.1,1716,,0.3236,0.3669,0.857,0.8445,0.8765,0.8602,,Warmup 10% + Cosine | F1 validation (meilleur pas) = 0.8519 | std loss init = 0.0553
 8,Fatima,warmup_0.2_linear,2e-05,0.2,linear,32,adamw,25.9,1721,,0.3257,0.3635,0.857,0.8513,0.8665,0.8588,,Warmup 20% + Linear | F1 validation (meilleur pas) = 0.8521 | std loss init = 0.0196
-9,Aya,batch_16,2e-05,0.0,linear,16,adamw,43.0,1325.4,1480.0,0.2605,0.3781,0.863,0.853,0.8785,0.8656,,batch_16; F1=0.8656; 43.0s (train pur); 1325.4 Mo alloués.
-10,Aya,batch_64,2e-05,0.0,linear,64,adamw,23.6,2519.3,2834.0,0.3453,0.3779,0.845,0.8195,0.8865,0.8517,,batch_64; F1=0.8517; 23.6s (train pur); 2519.3 Mo alloués.
-11,Aya,sgd_lr_2e-5,2e-05,0.0,linear,32,sgd,24.5,1448.7,1696.0,0.6957,0.6958,0.44,0.4484,0.502,0.4737,,sgd_lr_2e-5_batch32; F1=0.4737; 24.5s (train pur); 1448.7 Mo alloués.
-12,Aya,sgd_lr_1e-2,0.01,0.0,linear,32,sgd,24.9,1449.8,1700.0,0.3358,0.3638,0.858,0.8383,0.8884,0.8627,,sgd_lr_1e-2_batch32; F1=0.8627; 24.9s (train pur); 1449.8 Mo alloués. 2 paramètres modifiés : optimizer + lr.
+9,Aya,batch_16,2e-05,0.0,linear,16,adamw,33.8,1325.3,1480.0,0.2605,0.3781,0.863,0.853,0.8785,0.8656,66.96,"2 ép., batch=16, adamw, lr=2e-05; F1=0.8656; train_pur=33.8s (total=49.4s); 1325.3 Mo alloués."
+10,Aya,batch_64,2e-05,0.0,linear,64,adamw,21.3,2523.8,2878.0,0.3453,0.3779,0.845,0.8195,0.8865,0.8517,66.96,"2 ép., batch=64, adamw, lr=2e-05; F1=0.8517; train_pur=21.3s (total=43.2s); 2523.8 Mo alloués."
+11,Aya,sgd_lr_2e-5,2e-05,0.0,linear,32,sgd,23.3,1449.7,1700.0,0.6957,0.6958,0.44,0.4484,0.502,0.4737,66.96,"2 ép., batch=32, sgd, lr=2e-05; F1=0.4737; train_pur=23.3s (total=45.1s); 1449.7 Mo alloués."
+12,Aya,sgd_lr_1e-2,0.01,0.0,linear,32,sgd,23.5,1450.4,1700.0,0.3358,0.3638,0.858,0.8383,0.8884,0.8627,66.96,"2 ép., batch=32, sgd, lr=0.01; F1=0.8627; train_pur=23.5s (total=45.1s); 1450.4 Mo alloués. 2 paramètres modifiés : optimizer + lr."

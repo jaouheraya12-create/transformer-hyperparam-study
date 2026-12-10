@@ -25,9 +25,9 @@
     "num_epochs": 2,
     "seed": 42
   },
-  "train_only_time_s": 24.9,
-  "train_time_s": 48.1,
-  "gpu_mem_alloc_mb": 1449.8,
+  "train_only_time_s": 23.5,
+  "train_time_s": 45.1,
+  "gpu_mem_alloc_mb": 1450.4,
   "gpu_mem_reserved_mb": 1700.0,
   "train_loss": 0.3358,
   "val_loss": 0.3638,
@@ -52,7 +52,7 @@
       "val_loss": 0.4009,
       "val_f1": 0.7836,
       "val_accuracy": 0.805,
-      "train_only_time_s": 12.4
+      "train_only_time_s": 11.7
     },
     {
       "epoch": 2,
@@ -60,7 +60,7 @@
       "val_loss": 0.3638,
       "val_f1": 0.8371,
       "val_accuracy": 0.84,
-      "train_only_time_s": 12.5
+      "train_only_time_s": 11.8
     }
   ],
   "val_curve": [
