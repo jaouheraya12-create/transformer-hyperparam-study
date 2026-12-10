@@ -7,7 +7,7 @@
   "learning_rate": 2e-05,
   "scheduler": "linear",
   "nb_params_modifies": 1,
-  "splits_source": "src.data_v2_stratified",
+  "splits_source": "src.data (splits stratifiés, seed 42)",
   "time_scope": "train_only_time_s=train_pur | train_time_s=train_plus_val",
   "hyperparameters": {
     "model_name": "distilbert-base-uncased",
@@ -25,10 +25,10 @@
     "num_epochs": 2,
     "seed": 42
   },
-  "train_only_time_s": 23.6,
-  "train_time_s": 50.2,
-  "gpu_mem_alloc_mb": 2519.3,
-  "gpu_mem_reserved_mb": 2834.0,
+  "train_only_time_s": 21.3,
+  "train_time_s": 43.2,
+  "gpu_mem_alloc_mb": 2523.8,
+  "gpu_mem_reserved_mb": 2878.0,
   "train_loss": 0.3453,
   "val_loss": 0.3779,
   "test_loss": 0.3713,
@@ -52,7 +52,7 @@
       "val_loss": 0.3892,
       "val_f1": 0.843,
       "val_accuracy": 0.835,
-      "train_only_time_s": 11.5
+      "train_only_time_s": 10.6
     },
     {
       "epoch": 2,
@@ -60,7 +60,7 @@
       "val_loss": 0.3779,
       "val_f1": 0.8337,
       "val_accuracy": 0.84,
-      "train_only_time_s": 12.1
+      "train_only_time_s": 10.7
     }
   ],
   "val_curve": [

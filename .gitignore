@@ -2,6 +2,7 @@
 # Python
 # ---------------------------------------------------------------------------
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 *.so
@@ -85,3 +86,7 @@ desktop.ini
 
 # Résultats : les JSON et rapports sont versionnés, les figures lourdes non
 results/**/figures/*.pdf
+
+# Archives locales
+resultats_aya.zip
+*.zip

@@ -1,6 +1,6 @@
-id,owner,name,batch_size,optimizer,learning_rate,nb_params_modifies,train_only_time_s,train_time_s,gpu_mem_alloc_mb,gpu_mem_reserved_mb,train_loss,val_loss,accuracy,precision,recall,f1,best_epoch,last_epoch,val_loss_std,val_f1_drops
-1,Nada,baseline_Nada_batch_32,32,adamw,2e-05,0,30.2,30.2,2749.0,,,0.3705,0.856,0.8537549407114624,0.8605577689243028,0.8571428571428571,1.6,2,,
-9,Aya,batch_16,16,adamw,2e-05,1,43.0,59.3,1325.4,1480.0,0.2605,0.3781,0.863,0.853,0.8785,0.8656,1.5,2,0.0136,1.0
-10,Aya,batch_64,64,adamw,2e-05,1,23.6,50.2,2519.3,2834.0,0.3453,0.3779,0.845,0.8195,0.8865,0.8517,1.0,2,0.0522,2.0
-11,Aya,sgd_lr_2e-5_batch32,32,sgd,2e-05,1,24.5,47.6,1448.7,1696.0,0.6957,0.6958,0.44,0.4484,0.502,0.4737,1.98,2,0.0002,1.0
-12,Aya,sgd_lr_1e-2_batch32,32,sgd,0.01,2,24.9,48.1,1449.8,1700.0,0.3358,0.3638,0.858,0.8383,0.8884,0.8627,1.49,2,0.0167,3.0
+id,owner,name,batch_size,optimizer,learning_rate,nb_params_modifies,train_only_time_s,train_time_s,gpu_mem_alloc_mb,gpu_mem_reserved_mb,train_loss,val_loss,val_f1_drops,accuracy,precision,recall,f1,best_epoch,last_epoch,val_loss_std,val_f1_drops_corr
+ref,Aya,ref_batch32_adamw,32,adamw,2e-05,0,26.0,46.4,1713.7,1922.0,0.2964,0.3769,2,0.858,0.8529,0.8665,0.8597,1.49,2,0.01,1
+9,Aya,batch_16,16,adamw,2e-05,1,33.8,49.4,1325.3,1480.0,0.2605,0.3781,1,0.863,0.853,0.8785,0.8656,1.5,2,0.0136,1
+10,Aya,batch_64,64,adamw,2e-05,1,21.3,43.2,2523.8,2878.0,0.3453,0.3779,2,0.845,0.8195,0.8865,0.8517,1.0,2,0.0522,1
+11,Aya,sgd_lr_2e-5_batch32,32,sgd,2e-05,1,23.3,45.1,1449.7,1700.0,0.6957,0.6958,1,0.44,0.4484,0.502,0.4737,1.98,2,0.0002,1
+12,Aya,sgd_lr_1e-2_batch32,32,sgd,0.01,2,23.5,45.1,1450.4,1700.0,0.3358,0.3638,3,0.858,0.8383,0.8884,0.8627,1.49,2,0.0167,2
