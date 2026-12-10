@@ -1,16 +1,16 @@
-﻿"id","owner","name","learning_rate","warmup_ratio","scheduler","batch_size","optimizer","train_time_s","train_loss","val_loss","accuracy","f1","observations"
-"1","Nada","baseline","2e-05","0.0","linear","32","adamw","30.2","0.3037","0.3705","0.856","0.8571","Référence : best_val_f1=0.8470 (pas 200), 1714 Mo. || F1 validation (meilleur pas 200) = 0.8470 | test F1 = 0.8571 (seed 42, 1 run)"
-"2","Nada","lr_1e-5","1e-05","0.0","linear","32","adamw","29.9","0.357","0.3863","0.85","0.8482","Convergence plus lente au début ; best_val_f1=0.8426 (pas 150), 1717 Mo. || F1 validation (meilleur pas 150) = 0.8426 | test F1 = 0.8482 (seed 42, 1 run)"
-"3","Nada","lr_5e-5","5e-05","0.0","linear","32","adamw","27.9","0.2276","0.4168","0.85","0.859","Meilleur LR en validation : best_val_f1=0.8587 (pas 150 ; val_loss=0.3692 au pas 200), 1720 Mo. || F1 validation (meilleur pas 150) = 0.8587 | test F1 = 0.8590 (seed 42, 1 run)"
-"4","Nada","lr_1e-4","0.0001","0.0","linear","32","adamw","28.5","0.2065","0.3943","0.858","0.8616","Instabilité en validation (pic val_loss=0.5102 au pas 150) ; best_val_f1=0.8513 (pas 200), 1716 Mo. || F1 validation (meilleur pas 200) = 0.8513 | test F1 = 0.8616 (seed 42, 1 run)"
-"5","Fatima","warmup_0.1_linear","2e-05","0.1","linear","32","adamw","24.0","0.3298","0.3638","0.856","0.8569","Warmup 10% + Linear | F1 validation (meilleur pas) = 0.8529 | std loss init = 0.0535"
-"6","Fatima","cosine_sans_warmup","2e-05","0.0","cosine","32","adamw","24.5","0.3126","0.3718","0.857","0.8591","Cosine sans warmup | F1 validation (meilleur pas) = 0.8527 | std loss init = 0.1090"
-"7","Fatima","warmup_0.1_cosine","2e-05","0.1","cosine","32","adamw","25.1","0.3236","0.3669","0.857","0.8602","Warmup 10% + Cosine | F1 validation (meilleur pas) = 0.8519 | std loss init = 0.0553"
-"8","Fatima","warmup_0.2_linear","2e-05","0.2","linear","32","adamw","25.9","0.3257","0.3635","0.857","0.8588","Warmup 20% + Linear | F1 validation (meilleur pas) = 0.8521 | std loss init = 0.0196"
-"9","Aya","batch_16","2e-05","0.0","linear","16","adamw","51.1","0.2535","0.3736","0.844","0.8477","batch=16, adamw, lr=2e-05; F1=0.8477; 51s; 1325 Mo alloués."
-"10","Aya","batch_64","2e-05","0.0","linear","64","adamw","30.2","0.3363","0.3698","0.816","0.8284","batch=64, adamw, lr=2e-05; F1=0.8284; 30s; 2519 Mo alloués (plan B)."
-"11","Aya","sgd_lr_2e-5","2e-05","0.0","linear","32","sgd","","","","","","SGD avec le même LR qu'AdamW : convergence probablement très lente."
-"12","Aya","sgd_lr_1e-2","0.01","0.0","linear","32","sgd","","","","","","SGD avec un LR adapté (1e-2) pour une comparaison équitable."
-"13","Oussama","interaction_lr5e-5_warmup0.1_cosine_batch64","5e-05","0.1","cosine","64","adamw","","","","","","Interaction voulue : combine les meilleurs réglages individuels (lr, warmup+scheduler, batch)."
-"14","Oussama","ablation_constant_sans_warmup","2e-05","0.0","constant","32","adamw","","","","","","Ablation : ni warmup ni décroissance (LR constant) pour mesurer l'apport réel du scheduler."
-"15","Oussama","meilleure_combinaison","2e-05","0.0","linear","32","adamw","","","","","","À définir après les expériences 1 à 14 ; les valeurs ci-contre sont provisoires (baseline)."
+﻿id,owner,name,learning_rate,warmup_ratio,scheduler,batch_size,optimizer,train_time_s,train_loss,val_loss,accuracy,f1,observations
+1,Nada,baseline,2e-05,0.0,linear,32,adamw,30.2,0.3037,0.3705,0.856,0.8571,"Référence : best_val_f1=0.8470 (pas 200), 1714 Mo. || F1 validation (meilleur pas 200) = 0.8470 | test F1 = 0.8571 (seed 42, 1 run) | mémoire 2749 Mo mesurée différemment ; valeur comparable : ~1714 Mo"
+2,Nada,lr_1e-5,1e-05,0.0,linear,32,adamw,29.9,0.357,0.3863,0.85,0.8482,"Convergence plus lente au début ; best_val_f1=0.8426 (pas 150), 1717 Mo. || F1 validation (meilleur pas 150) = 0.8426 | test F1 = 0.8482 (seed 42, 1 run)"
+3,Nada,lr_5e-5,5e-05,0.0,linear,32,adamw,27.9,0.2276,0.4168,0.85,0.859,"Meilleur LR en validation : best_val_f1=0.8587 (pas 150 ; val_loss=0.3692 au pas 200), 1720 Mo. || F1 validation (meilleur pas 150) = 0.8587 | test F1 = 0.8590 (seed 42, 1 run)"
+4,Nada,lr_1e-4,0.0001,0.0,linear,32,adamw,28.5,0.2065,0.3943,0.858,0.8616,"Instabilité en validation (pic val_loss=0.5102 au pas 150) ; best_val_f1=0.8513 (pas 200), 1716 Mo. || F1 validation (meilleur pas 200) = 0.8513 | test F1 = 0.8616 (seed 42, 1 run)"
+5,Fatima,warmup_0.1_linear,2e-05,0.1,linear,32,adamw,24.0,0.3298,0.3638,0.856,0.8569,Warmup 10% + Linear | F1 validation (meilleur pas) = 0.8529 | std loss init = 0.0535
+6,Fatima,cosine_sans_warmup,2e-05,0.0,cosine,32,adamw,24.5,0.3126,0.3718,0.857,0.8591,Cosine sans warmup | F1 validation (meilleur pas) = 0.8527 | std loss init = 0.1090
+7,Fatima,warmup_0.1_cosine,2e-05,0.1,cosine,32,adamw,25.1,0.3236,0.3669,0.857,0.8602,Warmup 10% + Cosine | F1 validation (meilleur pas) = 0.8519 | std loss init = 0.0553
+8,Fatima,warmup_0.2_linear,2e-05,0.2,linear,32,adamw,25.9,0.3257,0.3635,0.857,0.8588,Warmup 20% + Linear | F1 validation (meilleur pas) = 0.8521 | std loss init = 0.0196
+9,Aya,batch_16,2e-05,0.0,linear,16,adamw,43.0,0.2605,0.3781,0.863,0.8656,"batch=16, adamw, lr=2e-05; F1=0.8656; 43.0s (train pur); 1325.4 Mo alloués. Différence F1 vs baseline non concluante (<2 pts, 1 seed)."
+10,Aya,batch_64,2e-05,0.0,linear,64,adamw,23.6,0.3453,0.3779,0.845,0.8517,"batch=64, adamw, lr=2e-05; F1=0.8517; 23.6s (train pur); 2519.3 Mo alloués. Plus rapide mais plus de mémoire; F1 non concluant vs baseline (<2 pts)."
+11,Aya,sgd_lr_2e-5,2e-05,0.0,linear,32,sgd,24.5,0.6957,0.6958,0.44,0.4737,"SGD avec le même LR qu'AdamW (2e-05) : ne converge pas (loss ~0.696, F1 proche du hasard). Comparaison optimizer pure (1 param modifié)."
+12,Aya,sgd_lr_1e-2,0.01,0.0,linear,32,sgd,24.9,0.3358,0.3638,0.858,0.8627,"SGD avec LR adapté (1e-02) : F1 comparable à AdamW, mais 2 paramètres modifiés : optimizer + lr (pas un effet pur de l'optimizer)."
+13,Oussama,interaction_lr5e-5_warmup0.1_cosine_batch64,5e-05,0.1,cosine,64,adamw,,,,,,"Interaction voulue : combine les meilleurs réglages individuels (lr, warmup+scheduler, batch)."
+14,Oussama,ablation_constant_sans_warmup,2e-05,0.0,constant,32,adamw,,,,,,Ablation : ni warmup ni décroissance (LR constant) pour mesurer l'apport réel du scheduler.
+15,Oussama,meilleure_combinaison,2e-05,0.0,linear,32,adamw,,,,,,À définir après les expériences 1 à 14 ; les valeurs ci-contre sont provisoires (baseline).
